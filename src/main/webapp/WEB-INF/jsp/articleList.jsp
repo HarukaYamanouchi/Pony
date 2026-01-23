@@ -36,7 +36,17 @@
             <% for(Article a : aList){ %>
                 <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
                     <input type="checkbox" name="articleIds" value="<%= a.getId() %>">
-                    <strong>削除対象にする</strong><br>
+                    <strong>記事を削除する
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    
+                    </strong><br>
 
                     <label>タイトル：<br><%=a.getTitle()%></label> <br>
                     <label>本文：<br><%=a.getBody()%></label> <br>
