@@ -1,13 +1,8 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8"
-    pageEncoding="UTF-8"%>
-<!-- ここまで， JSPを書く時の決まり文句-->
-
-<!-- ここから，インポート宣言 -->    
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
 <%@page import="java.util.*"%>
 <%@page import="java.text.SimpleDateFormat" %>
 <%@ page import ="beans.Article" %>
 <%@page import="java.sql.Timestamp"%>
-<!-- ここまで，インポート宣言 -->
 
 <!DOCTYPE html>
 <html>
@@ -16,30 +11,32 @@
 <title>Article list page</title>
 </head>
 <body>
-	<label>記事一覧</label><br><br>
-	<!-- UpdateUserPageServletAnsにハイパーリンク．
-	ハイパーリンクによるアクセスは，GETアクセスとなり，サーブレットのdoGet()が呼ばれる． -->
-	<a href = ./UpdateUserPageServletAns>ユーザ情報更新</a><br><br>
-	<!-- EntryArticlePageServletにハイパーリンク．
-	ハイパーリンクによるアクセスは，GETアクセスとなり，サーブレットのdoGet()が呼ばれる． -->
-	<a href = ./EntryArticlePageServlet>新規記事登録</a><br><br>
+    <label>記事一覧</label><br><br>
+    
+    <a href="./UpdateUserPageServletAns">ユーザ情報更新</a><br><br>
+    <a href="./EntryArticlePageServlet">新規記事登録</a><br><br>
+    
+    <form action="./DeleteArticleServlet" method="POST">
+        
+        <% List<Article> aList = (List<Article>)( request.getAttribute("articleList") ); %>
+        
+        <% for(Article a : aList){ %>
+            <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                <input type="checkbox" name="articleIds" value="<%= a.getId() %>">
+                <strong>削除対象にする</strong><br>
 
-	<!-- 直前のサーブレットでrequestにsetAttributeしておいたオブジェクトを取り出す．
-	普通に取り出すとObject型になってしまうので，適宜キャストして変数に受け取る． -->
-	<%List<Article> aList = (List<Article>)( request.getAttribute("articleList") );%>
-	
-	<!-- javaの文法とhtmlを組み合わせて，記事リストを表示 -->
-	<%for(Article a : aList){%>
-		<!-- <label><%=String.valueOf(a.getId() )%></label> <br> -->
-		<!-- %の直後に=を付けると，そのまま値を表示できる．代わりに，<%out.print(a.getTitle());%>のように書くことも可能 -->
-		<label>タイトル：<br><%=a.getTitle()%></label> <br>
-		<label>本文：<br><%=a.getBody()%></label> <br>
-		<label>登録者：<br><%=a.getEditorId()%></label> <br>
-		<!-- 日時を指定のフォーマットで表示するための命令 -->
-		<%SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd hh:mm:ss");%>
-		<label>登録日時：<br><%=sdf.format( a.getEntryDatetime() )%></label>
-		<br>
-		<br>
-	<%} %>
+                <label>タイトル：<br><%=a.getTitle()%></label> <br>
+                <label>本文：<br><%=a.getBody()%></label> <br>
+                <label>登録者：<br><%=a.getEditorId()%></label> <br>
+                
+                <% SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"); %>
+                <label>登録日時：<br><%=sdf.format( a.getEntryDatetime() )%></label>
+            </div>
+        <% } %>
+
+        <br>
+        <input type="submit" value="選択した記事を一括削除する" 
+               onclick="return confirm('本当に削除してよろしいですか？');">
+    </form>
 </body>
 </html>
