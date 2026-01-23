@@ -2,6 +2,7 @@ package servlet;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 
 import javax.servlet.RequestDispatcher;
 import javax.servlet.ServletException;
@@ -37,6 +38,11 @@ public class ArticleListServlet extends HttpServlet {
 
 		//requestに記事リストを格納．
 		request.setAttribute("articleList" , articleList);
+		
+		Map<Integer, Integer> likeMap = dao.getLikeCounts();
+		request.setAttribute("likeMap", likeMap);
+
+		request.setAttribute("articleList", articleList);
 
 		//./WEB-INF/jsp/articleList.jspを表示
 		RequestDispatcher dispatcher = request.getRequestDispatcher("./WEB-INF/jsp/articleList.jsp");
