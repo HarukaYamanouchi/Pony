@@ -11,32 +11,46 @@
 <title>Article list page</title>
 </head>
 <body>
-    <label>記事一覧</label><br><br>
+    <h1>記事一覧</h1>
     
-    <a href="./UpdateUserPageServletAns">ユーザ情報更新</a><br><br>
+    <a href="./UpdateUserPageServletAns">ユーザ情報更新</a> | 
     <a href="./EntryArticlePageServlet">新規記事登録</a><br><br>
-    
+
+    <div style="background-color: #f0f0f0; padding: 15px; margin-bottom: 20px; border-radius: 5px;">
+        <form action="./ArticleListServlet" method="GET">
+            <label>キーワード検索：</label>
+            <input type="text" name="keyword" placeholder="タイトルや本文で検索">
+            <input type="submit" value="検索">
+            <a href="./ArticleListServlet">リセット</a>
+        </form>
+    </div>
     <form action="./DeleteArticleServlet" method="POST">
         
         <% List<Article> aList = (List<Article>)( request.getAttribute("articleList") ); %>
         
-        <% for(Article a : aList){ %>
-            <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
-                <input type="checkbox" name="articleIds" value="<%= a.getId() %>">
-                <strong>削除対象にする</strong><br>
+        <%-- 検索結果が0件だった場合のメッセージ --%>
+        <% if (aList == null || aList.isEmpty()) { %>
+            <p>表示する記事がありません。</p>
+        <% } else { %>
 
-                <label>タイトル：<br><%=a.getTitle()%></label> <br>
-                <label>本文：<br><%=a.getBody()%></label> <br>
-                <label>登録者：<br><%=a.getEditorId()%></label> <br>
-                
-                <% SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"); %>
-                <label>登録日時：<br><%=sdf.format( a.getEntryDatetime() )%></label>
-            </div>
+            <% for(Article a : aList){ %>
+                <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
+                    <input type="checkbox" name="articleIds" value="<%= a.getId() %>">
+                    <strong>削除対象にする</strong><br>
+
+                    <label>タイトル：<br><%=a.getTitle()%></label> <br>
+                    <label>本文：<br><%=a.getBody()%></label> <br>
+                    <label>登録者：<br><%=a.getEditorId()%></label> <br>
+                    
+                    <% SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss"); %>
+                    <label>登録日時：<br><%=sdf.format( a.getEntryDatetime() )%></label>
+                </div>
+            <% } %>
+
+            <br>
+            <input type="submit" value="選択した記事を一括削除する" 
+                   onclick="return confirm('本当に削除してよろしいですか？');">
         <% } %>
-
-        <br>
-        <input type="submit" value="選択した記事を一括削除する" 
-               onclick="return confirm('本当に削除してよろしいですか？');">
     </form>
 </body>
 </html>
