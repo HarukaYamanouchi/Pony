@@ -39,7 +39,7 @@ public class ArticleListServlet extends HttpServlet {
 		//requestに記事リストを格納．
 		request.setAttribute("articleList" , articleList);
 		
-		Map<Integer, Integer> likeMap = dao.getLikeCounts();
+		Map<Integer, Integer> likeMap = LikeMap.getAll();
 		request.setAttribute("likeMap", likeMap);
 
 		request.setAttribute("articleList", articleList);

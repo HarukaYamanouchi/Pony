@@ -8,8 +8,6 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import dao.Dao;
-
 @WebServlet("/LikeServlet")
 public class LikeServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
@@ -22,9 +20,7 @@ public class LikeServlet extends HttpServlet {
 			try {
 				int articleId = Integer.parseInt(idStr);
 				
-				// 2. DAOを使っていいね数を1増やす
-				Dao dao = new Dao();
-				dao.addLike(articleId); // ※Daoにこのメソッドが必要です
+				LikeMap.add(articleId);
 				
 			} catch (NumberFormatException e) {
 				e.printStackTrace();
