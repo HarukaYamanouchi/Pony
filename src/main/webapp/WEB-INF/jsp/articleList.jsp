@@ -58,17 +58,7 @@
                 <div style="border: 1px solid #ccc; padding: 10px; margin-bottom: 10px;">
                     <%-- 削除チェックボックス --%>
                     <input type="checkbox" name="articleIds" value="<%= a.getId() %>">
-                    <strong>記事を削除する
-                    
-                    
-                    
-                    
-                    
-                    
-                    
-                    
-                    
-                    </strong><br>
+                    <strong>記事を削除する</strong><br>
 
                     <%-- 記事情報の表示 --%>
                     <label>タイトル：<br><%=a.getTitle()%></label> <br>

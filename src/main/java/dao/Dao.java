@@ -353,7 +353,7 @@ public class Dao extends DriverAccessor{
 
 		this.connection = this.createConnection();
 		try {
-			//削除用のSQL（1件ずつ消すパターン）
+			//削除用のSQL
 			String sql = "DELETE FROM article WHERE id = ?";
 			PreparedStatement stmt = this.connection.prepareStatement(sql);
 
