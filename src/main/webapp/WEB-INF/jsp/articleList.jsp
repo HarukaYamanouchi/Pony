@@ -13,7 +13,21 @@
 </head>
 <body>
     <h1>記事一覧</h1>
-    
+    <%-- ★追加ここから：閲覧履歴機能 --%>
+    <%-- セッションから記憶したタイトルを取り出す --%>
+<% String lastTitle = (String)session.getAttribute("lastTitle"); %>
+
+<% if(lastTitle != null) { %>
+    <div style="background-color: #e3f2fd; padding: 10px; border-left: 5px solid #2196f3; margin-bottom: 15px;">
+        最近チェックした記事： <strong><%= lastTitle %></strong>
+        <a href="./ViewCountServlet?action=reset" style="margin-left: 20px; text-decoration: none;">
+                <button type="button" style="background-color: #ef5350; color: white; border: none; padding: 2px 8px; border-radius: 4px; cursor: pointer;">
+                    履歴をリセット
+                </button>
+            </a>
+    </div>
+<% } %>
+<%-- ★追加ここまで：閲覧履歴機能 --%>
     <a href="./UpdateUserPageServletAns">ユーザ情報更新</a> | 
     <a href="./EntryArticlePageServlet">新規記事登録</a><br><br>
 
@@ -75,7 +89,13 @@
                         </a>
                     </div>
                     <%-- ★追加ここまで --%>
-
+                    <%-- ★閲覧履歴機能の追加 --%>
+                    <div style="display: inline-block; margin-left: 10px;">
+                        <a href="./ViewCountServlet?id=<%= a.getId() %>&title=<%= a.getTitle() %>" style="text-decoration: none;">
+                            <button type="button" style="background-color: #e0f7fa; border: 1px solid #00acc1;">閲覧履歴に残す</button>
+                            <%-- ★追加ここまで --%>
+                        </a>
+                    </div>
                 </div>
             <% } %>
 
