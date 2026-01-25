@@ -393,10 +393,10 @@ public class Dao extends DriverAccessor{
 			if (rs.first()) {
 				do {
 					Article a = new Article(
-						rs.getInt("id"), 
-						rs.getString("title"), 
-						rs.getString("body"), 
-						rs.getString("editor_id"), 
+						rs.getInt("id"),
+						rs.getString("title"),
+						rs.getString("body"),
+						rs.getString("editor_id"),
 						rs.getTimestamp("entry_datetime")
 					);
 					articleList.add(a);
@@ -468,6 +468,45 @@ public class Dao extends DriverAccessor{
 		}
 		return map;
 	}
+	
+	// 指定したキーワードで記事のタイトルまたは本文を絞り込み検索する
+	  public List<Article> getArticleListByKeyword(String keyword) {
+	    this.connection = this.createConnection();
+	    List<Article> articleList = new ArrayList<Article>();
+	    
+	    try {
+	      // LIKE演算子を使用して、タイトルまたは本文にキーワードが含まれるものを検索
+	      // 日時の降順（新しい順）で取得
+	      String sql = "SELECT * FROM article WHERE title LIKE ? OR body LIKE ? ORDER BY entry_datetime DESC";
+	      PreparedStatement stmt = this.connection.prepareStatement(sql);
+	      
+	      // % でキーワードを囲むことで部分一致検索にする
+	      String searchWord = "%" + keyword + "%";
+	      stmt.setString(1, searchWord);
+	      stmt.setString(2, searchWord);
+	      
+	      ResultSet rs = stmt.executeQuery();
+
+	      // 結果が存在する場合、リストに追加していく
+	      if (rs.first()) {
+	        do {
+	          Article a = new Article(
+	            rs.getInt("id"), 
+	            rs.getString("title"), 
+	            rs.getString("body"), 
+	            rs.getString("editor_id"), 
+	            rs.getTimestamp("entry_datetime")
+	          );
+	          articleList.add(a);
+	        } while (rs.next());
+	      }
+	    } catch (SQLException e) {
+	      e.printStackTrace();
+	    } finally {
+	      this.closeConnection(this.connection);
+	    }
+	    return articleList;
+	  }
 }
 
 

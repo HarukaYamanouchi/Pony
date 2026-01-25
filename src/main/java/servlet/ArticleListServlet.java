@@ -29,24 +29,34 @@ public class ArticleListServlet extends HttpServlet {
 		doGet(request,response);
 	}
 	
-	//GETアクセスされた場合に動作
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
-		//DBアクセスのためのクラスをインスタンス化
-		Dao dao = new Dao();
-		//すべての記事のリストを取得．Article(記事)クラスはbeansパッケージに宣言してある．
-		List<Article> articleList = dao.getArticleList();
+	    // 1. クエリパラメータ "keyword" を取得
+	    request.setCharacterEncoding("UTF-8"); // 文字化け対策
+	    String keyword = request.getParameter("keyword");
 
-		//requestに記事リストを格納．
-		request.setAttribute("articleList" , articleList);
-		
-		Map<Integer, Integer> likeMap = LikeMap.getAll();
-		request.setAttribute("likeMap", likeMap);
+	    // 2. DBアクセスのためのクラスをインスタンス化
+	    Dao dao = new Dao();
+	    List<Article> articleList;
 
-		request.setAttribute("articleList", articleList);
+	    // 3. keywordの有無で呼び出すメソッドを分ける
+	    if (keyword != null && !keyword.isEmpty()) {
+	        // キーワードがある場合は絞り込み検索（DAOにこのメソッドを作成する必要があります）
+	        articleList = dao.getArticleListByKeyword(keyword);
+	    } else {
+	        // キーワードがない場合は全件取得
+	        articleList = dao.getArticleList();
+	    }
 
-		//./WEB-INF/jsp/articleList.jspを表示
-		RequestDispatcher dispatcher = request.getRequestDispatcher("./WEB-INF/jsp/articleList.jsp");
-		dispatcher.forward(request, response);
+	    // 4. requestに結果をセット
+	    request.setAttribute("articleList", articleList);
+	    
+	    // いいね機能などの共通処理
+	    Map<Integer, Integer> likeMap = LikeMap.getAll();
+	    request.setAttribute("likeMap", likeMap);
+
+	    // 5. JSPへフォワード
+	    RequestDispatcher dispatcher = request.getRequestDispatcher("./WEB-INF/jsp/articleList.jsp");
+	    dispatcher.forward(request, response);
 	}
 
 }
